@@ -1,58 +1,130 @@
-## Live Coding Task: Build a Mini Schema Visualizer
+# Schema Visualizer (React + TypeScript + Tailwind)
 
-Use the `test.json` to prepare call.
+## Overview
+This repository contains a lightweight **Schema Visualization Tool** built with React, TypeScript, and TailwindCSS.  
+The application renders database tables, columns, and their relationships in an interactive ERD-style interface.  
+It is designed for rapid schema exploration, developer onboarding, and lightweight data architecture visualization.
 
-You have 30–40 minutes to build a basic schema visualizer using **React + TypeScript + (ideally) Tailwind**.
+The system loads a predefined JSON schema (tables, columns, relationships) and visualizes them as draggable nodes with dynamic relationship lines.
 
-Render a set of predefined tables and visually show the relationships between them (similar to a simplified ERD). You can use any React libraries, Cursor, Copilot, or whatever you like. The goal is to move fast and ship something functional.
+---
 
-### Render 5 Tables
+## Features
 
-Use the provided JSON structure of tables (names, columns, relationships)
+### ⚡ Table Rendering
+- Each database table is visualized as a structured box  
+- Table header shows table name  
+- Columns listed with clear separation between:
+  - Column name  
+  - Column type  
+- Supports any schema provided via JSON
 
-`Each table should appear as a labeled box`
+### 🔗 Relationship Visualization
+Renders arrows between tables for all defined relationships, including:
+- `projects.user_id → users.id`
+- `tasks.project_id → projects.id`
+- `tasks.assigned_to → users.id`
+- `comments.task_id → tasks.id`
+- `comments.user_id → users.id`
+- `labels ↔ tasks` (many‑to‑many)
 
-`Show table columns inside boxes`
+### 🖱️ Interaction & UX
+- Tables are **draggable**
+- Lines highlight on hover
+- Automatic repositioning and spacing
+- Optional cardinality symbols (1→many, many→many)
 
-`Column types should be visually separated from column names`
+### 🎨 UI
+- Styled with TailwindCSS  
+- Clean, readable component layout  
+- Easily extendable styling + theme support
 
+---
 
-### Draw Relationships
+## Technology Stack
 
-Show arrows or lines between related tables using foreign key info
+| Component | Technology |
+|----------|------------|
+| UI Library | React 18 |
+| Language | TypeScript |
+| Styling | TailwindCSS |
+| Schema Input | JSON |
+| Diagram Rendering | HTML / SVG / Canvas (depending on implementation) |
 
-`Minimum relationships to render:`
+---
 
-projects.user_id → users.id
+## Getting Started
 
-tasks.project_id → projects.id
+### Install dependencies
+```bash
+npm install
+```
 
-tasks.assigned_to → users.id
+### Start development server
+```bash
+npm run dev
+```
 
-comments.task_id → tasks.id
+### Build for production
+```bash
+npm run build
+```
 
-comments.user_id → users.id
+---
 
-labels ↔ tasks (many-to-many)
+## Project Structure
 
+```
+src/
+  components/
+    TableNode.tsx
+    RelationshipLine.tsx
+  hooks/
+    useDraggable.ts
+  utils/
+    schemaLoader.ts
+  assets/
+    test.json
+  App.tsx
+  main.tsx
+tailwind.config.js
+README.md
+```
 
-### Layout
+---
 
-`Tables should be visually distinct and spaced out`
+## How It Works
 
-`Lines/arrows should be reasonably clear`
+### 1. Schema Loading
+The app imports `test.json`, containing:
+- Table definitions  
+- Columns  
+- Relationships  
 
+### 2. Visualization Engine
+Each table becomes a draggable node rendered via React components.
 
-### Basic Styling
+### 3. Relationship Mapping
+Foreign keys and many‑to‑many relations are dynamically converted into lines connecting table nodes.
 
-`Boxes labeled with table names`
+### 4. Interaction Layer
+Hovering over a table or a line highlights dependent connections.
 
-`Clean, readable layout matters more than polish`
+---
 
+## Extensibility
+This project can be extended to a full ERD visualization suite:
+- Auto-layout algorithms  
+- Editable schemas  
+- Import from PostgreSQL/MySQL automatically  
+- Export diagrams as images  
+- Mini-map for large schemas  
+- Search & filtering  
+- Themes and dark mode  
 
-### Extra
-`Make boxes draggable`
+---
 
-`Highlight lines on hover`
-
-`Draw cardinality symbols (1:many, etc.)`
+## Summary
+This repository provides a modern, minimal ERD-style schema visualizer built with React, TypeScript, and Tailwind.  
+It supports draggable tables, relationship rendering, and real-time interactive visualization of any JSON‑defined database schema.  
+Designed for speed, clarity, and developer productivity, it serves as a great foundation for richer schema exploration tools.
